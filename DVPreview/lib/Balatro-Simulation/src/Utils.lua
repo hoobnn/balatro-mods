@@ -117,6 +117,19 @@ if not DV.SIM.JOKERS.add_suit_mult then
   -- The following is necessary for custom handling of Talisman.
   -- Specifically, we currently do not want to deal with Talisman's big numbers,
   -- so this function should be used to convert them to primitive numbers.
+  -- Compare numeric and Talisman Big values without sending a table to math.max.
+  function DV.SIM.to_big_safe(x)
+     if type(x) == 'number' and to_big then return to_big(x) end
+     return x
+  end
+
+  function DV.SIM.max_value(a, b)
+     local aa, bb = DV.SIM.to_big_safe(a), DV.SIM.to_big_safe(b)
+     local ok, result = pcall(function() return aa >= bb end)
+     if ok then return result and aa or bb end
+     return math.max(DV.SIM.to_number(a), DV.SIM.to_number(b))
+  end
+
   function DV.SIM.to_number(x)
      -- NOTE: Check via (getmetatable(x) == BigMeta/OmegaMeta) is faulty.
      -- Therefore, it is easiest to check whether the to_number function (assumed) exists:

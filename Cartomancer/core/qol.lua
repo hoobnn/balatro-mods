@@ -2,9 +2,24 @@
 --#region Show high scores when hovering Blind Score
 
 local g_igo = Game.init_game_object
+
+local function ensure_high_scores(scores)
+    if not scores then return end
+    if scores.highest == nil then
+        local text = tostring(scores.highest_text or "0"):gsub(",", "")
+        scores.highest = text == "inf" and "inf" or tonumber(text) or 0
+    end
+    if scores.latest == nil then
+        local text = tostring(scores.latest_text or "0"):gsub(",", "")
+        scores.latest = text == "inf" and "inf" or tonumber(text) or 0
+    end
+end
+
 function Game:init_game_object()
     local g = g_igo(self)
     g.carto_high_scores = {
+        highest = 0,
+        latest = 0,
         highest_text = "0",
         latest_text = "0",
     }
@@ -18,13 +33,28 @@ function Game:start_run(args)
 
     if not G.GAME.carto_high_scores then
         G.GAME.carto_high_scores = {
+            highest = 0,
+            latest = 0,
             highest_text = "0",
             latest_text = "0",
         }
     end
+    ensure_high_scores(G.GAME.carto_high_scores)
 end
 
 function Cartomancer.score_hover()
+    -- The text callbacks normally run after the popup is attached to the UI
+    -- tree. Refresh once here as well so the first open cannot show the values
+    -- left over from init_game_object.
+    local scores = G.GAME and G.GAME.carto_high_scores
+    if scores then
+        ensure_high_scores(scores)
+        local highest = scores.highest == "inf" and math.huge or scores.highest or 0
+        local latest = scores.latest == "inf" and math.huge or scores.latest or 0
+        scores.highest_text = number_format(highest)
+        scores.latest_text = number_format(latest)
+    end
+
     local stake_sprite = get_stake_sprite(G.GAME.stake or 1, 0.15)
     local stake_sprite2 = get_stake_sprite(G.GAME.stake or 1, 0.15)
 

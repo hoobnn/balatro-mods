@@ -15,7 +15,14 @@ function DV.PRE.is_enough_to_win(chips)
 end
 
 function DV.PRE.format_number(num)
-   if not num or type(num) ~= 'number' then return num or '' end
+   if num == nil then return '' end
+   -- Talisman uses table-backed Big values. Passing one through to string
+   -- concatenation used to crash in min/max mode, especially with Lucky Card.
+   if type(num) ~= 'number' then
+      local ok, formatted = pcall(number_format, num)
+      if ok and formatted ~= nil then return formatted end
+      return tostring(num)
+   end
    -- Start using e-notation earlier to reduce number length, if showing min and max for preview:
    if G.SETTINGS.DV.show_min_max and num >= 1e7 then
       local x = string.format("%.4g",num)

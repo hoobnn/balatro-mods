@@ -1,3 +1,16 @@
+-- Run deletion
+-- Skipping animations while a run is torn down can run event callbacks after
+-- the UI they touch has already been removed.
+local game_delete_run_ref = Game.delete_run
+function Game:delete_run(...)
+	Handy.ARGS.deleting_run = true
+	Handy.animation_skip.buffered_value = nil
+	local result = game_delete_run_ref(self, ...)
+	Handy.ARGS.deleting_run = nil
+	Handy.animation_skip.buffered_value = nil
+	return result
+end
+
 -- Card messages
 local attention_text_ref = attention_text
 function attention_text(...)

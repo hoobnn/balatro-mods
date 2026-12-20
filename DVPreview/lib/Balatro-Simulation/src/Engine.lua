@@ -88,7 +88,9 @@ if not DV.SIM.run then
            ability = DV.SIM.deep_copy(joker.ability),
            edition = DV.SIM.deep_copy(joker.edition),
            rarity = joker.config.center.rarity,
-           debuff = joker.debuff
+           -- Expired Perishable jokers can be stale in `debuff` for one frame.
+           debuff = joker.debuff or
+              (joker.ability and joker.ability.perishable and (joker.ability.perish_tally or 1) <= 0)
         }
         table.insert(DV.SIM.env.jokers, joker_data)
      end
@@ -138,16 +140,15 @@ if not DV.SIM.run then
   function DV.SIM.get_results()
      local DVSR = DV.SIM.running
 
-     local min_score   = math.floor(DVSR.min.chips   * DVSR.min.mult)
-     local exact_score = math.floor(DVSR.exact.chips * DVSR.exact.mult)
-     local max_score   = math.floor(DVSR.max.chips   * DVSR.max.mult)
-
-     if
-        type(min_score) == "table" or type(exact_score) == "table" or type(max_score) == "table" or
-        type(DVSR.min.dollars) == "table" or type(DVSR.exact.dollars) == "table" or type(DVSR.max.dollars) == "table"
-     then
-        error("BOOM!")
+     local function safe_floor(value)
+        -- Talisman Big values are table-backed. They are already integral for
+        -- Balatro score totals, and math.floor cannot accept the table form.
+        if type(value) == "table" then return value end
+        return math.floor(value)
      end
+     local min_score   = safe_floor(DVSR.min.chips   * DVSR.min.mult)
+     local exact_score = safe_floor(DVSR.exact.chips * DVSR.exact.mult)
+     local max_score   = safe_floor(DVSR.max.chips   * DVSR.max.mult)
 
      return {
         score   = {min = min_score,        exact = exact_score,        max = max_score},
@@ -317,8 +318,8 @@ if not DV.SIM.run then
            -- NOTE: Implementation mirrors level_up_hand(..)
            local played_hand_data = G.GAME.hands[played_hand_name]
            played_hand_data.level = math.max(1, played_hand_data.level - 1)
-           played_hand_data.mult  = math.max(1, played_hand_data.s_mult  + (played_hand_data.level-1) * played_hand_data.l_mult)
-           played_hand_data.chips = math.max(0, played_hand_data.s_chips + (played_hand_data.level-1) * played_hand_data.l_chips)
+           played_hand_data.mult  = DV.SIM.max_value(1, played_hand_data.s_mult  + (played_hand_data.level-1) * played_hand_data.l_mult)
+           played_hand_data.chips = DV.SIM.max_value(0, played_hand_data.s_chips + (played_hand_data.level-1) * played_hand_data.l_chips)
         end
         return false -- IMPORTANT: Avoid duplicate effects from Blind:debuff_hand() below
      end

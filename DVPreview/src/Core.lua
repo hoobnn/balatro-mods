@@ -15,6 +15,12 @@ function DV.PRE.simulate()
       for _, card in ipairs(G.hand.highlighted) do
          if card.facing == "back" then return nil end
       end
+      -- Held-in-hand jokers such as Baron, Mime, Raised Fist and Blackboard
+      -- can make a face-down card affect the score. Do not expose a partial
+      -- preview when one of those cards is hidden.
+      for _, card in ipairs(G.hand.cards or {}) do
+         if not card.highlighted and card.facing == "back" then return nil end
+      end
       if #(G.hand.highlighted) ~= 0 then
         for _, joker in ipairs(G.jokers.cards) do
           if joker.facing == "back" then return nil end
