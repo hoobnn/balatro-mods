@@ -1,7 +1,10 @@
 # balatro-mods
 
-四个独立维护的 Balatro 辅助模组分支。可单独安装、升级或移除，各自保留上游作者、模组 ID、配置和许可证。  
-Four independent community forks. Install any subset. Each folder contains its own source, assets, credits and license.
+**简体中文** · [English](#installation-and-languages)
+
+四个独立维护的《小丑牌》Balatro 辅助模组分支，提供完整的简繁中文本地化（DVPreview 覆盖全部 15 种游戏语言）、运行时性能优化与上游未合并 Bug 修复（详见 [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md)）。每个模组可单独安装、升级或移除，各自保留上游作者、模组 ID、配置和许可证。
+
+Four independent community forks for Balatro with complete Chinese localization (15 game locales for DVPreview), runtime optimizations, and unmerged upstream bug fixes (see [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md)). Install any subset; each folder keeps its own source, assets, credits, and license.
 
 | 模组 / Mod | 功能 / Features | 上游 / Upstream |
 | --- | --- | --- |
@@ -24,7 +27,7 @@ DVPreview 覆盖 15 种游戏语言。其余三个模组在另外 12 种语言�
 
 ## Installation and languages
 
-Install Lovely and Steamodded, quit the game, then extract each desired ZIP from [Releases](https://github.com/hoobnn/balatro-mods/releases/latest) into Mods. Move older copies outside Mods first. Upstream auto-updates may replace these changes. The four mods have no dependencies on each other. Tested together on macOS with Lovely 0.10.0 and Steamodded 26.1002.0.
+Install Lovely and Steamodded, quit the game, then extract each desired ZIP from [Releases](https://github.com/hoobnn/balatro-mods/releases/latest) into Mods (on macOS: `~/Library/Application Support/Balatro/Mods`). Move older copies outside Mods first. Upstream auto-updates may replace these changes. The four mods have no dependencies on each other. Tested together on macOS with Lovely 0.10.0 and Steamodded 26.1002.0.
 
 English and both Chinese locales have complete translation tables. DVPreview covers all 15 game locales. The other three mods offer partial coverage beyond English and Chinese, with English fallback. Score estimates can vary with card effects and third-party mods.
 

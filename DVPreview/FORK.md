@@ -1,6 +1,6 @@
 # DVPreview
 
-Independent community fork by hoobnn, modified 2026-12-12. Based on [DivvyCr/Balatro-Preview](https://github.com/DivvyCr/Balatro-Preview) v4.1. Original credits and GPLv3 terms are retained. See LICENSE.
+Independent community fork by hoobnn, updated 2026-12-20. Based on [DivvyCr/Balatro-Preview](https://github.com/DivvyCr/Balatro-Preview) v4.1. Original credits and GPLv3 terms are retained. See LICENSE and [../UPSTREAM_REVIEW.md](../UPSTREAM_REVIEW.md) for integrated upstream fixes.
 
 Localized the HUD and settings in 15 languages. Coalesced adjacent automatic preview events. Kept simulation and settings libraries inside this folder.
 

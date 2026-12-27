@@ -1,6 +1,6 @@
 # Cartomancer
 
-Independent community fork by hoobnn, modified 2026-12-12. Based on [stupxd/Cartomancer](https://github.com/stupxd/Cartomancer) 4.17e. Original credits and GPLv3 terms are retained. See LICENSE.
+Independent community fork by hoobnn, updated 2026-12-20. Based on [stupxd/Cartomancer](https://github.com/stupxd/Cartomancer) 4.17e. Original credits and GPLv3 terms are retained. See LICENSE and [../UPSTREAM_REVIEW.md](../UPSTREAM_REVIEW.md) for integrated upstream fixes.
 
 Revised deck, shop and blind labels. Separate rank, bonus and visibility in stacking keys. Reuse count options across cards. Adjusted patches for Steamodded.
 
